@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.github.freehij'
-version = 'a1.0.0'
+version = 'a1.0.1'
 
 repositories {
     mavenCentral()

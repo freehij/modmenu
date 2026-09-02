@@ -69,7 +69,7 @@ public class ModMenuScreen extends Screen {
         @Override
         public void setSelected(ModEntry selected) {
             super.setSelected(selected);
-            configButton.active = ModMenu.definedConfig(selected.modInfo.id());
+            configButton.active = selected != null && ModMenu.definedConfig(selected.modInfo.id());
         }
 
         @Override
