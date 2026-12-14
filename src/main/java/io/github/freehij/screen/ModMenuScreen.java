@@ -1,19 +1,20 @@
 package io.github.freehij.screen;
 
-import com.mojang.blaze3d.Blaze3D;
+import io.github.freehij.util.Compat;
 import io.github.freehij.ModMenu;
 import io.github.freehij.loader.Loader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
+import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 import java.nio.file.Paths;
 
 public class ModMenuScreen extends Screen {
-    final Minecraft mc = Minecraft.getInstance();
     static ModList list;
     public static Button configButton;
 
@@ -23,7 +24,7 @@ public class ModMenuScreen extends Screen {
 
     @Override
     protected void init() {
-        list = new ModList(mc, 320, this.height - 86);
+        list = new ModList(Minecraft.getInstance(), 320, this.height - 86);
         list.setPosition(this.width / 2 - 150, 33);
         for (Loader.ModInfo modInfo : Loader.getMods()) {
             list.addEntry(new ModList.ModEntry(modInfo));
@@ -34,13 +35,15 @@ public class ModMenuScreen extends Screen {
                 .build();
         configButton.active = false;
         this.addRenderableWidget(configButton);
-        this.addRenderableWidget(Button.builder(Component.literal("Done"), _ -> mc.gui.setScreen(null))
+        this.addRenderableWidget(Button.builder(Component.literal("Done"), _ -> Compat.setScreen(null))
                 .bounds(this.width / 2 + 15, this.height - 37, 155, 20)
                 .build());
         this.addRenderableWidget(Button.builder(Component.literal("D"),
-                        _ -> Blaze3D.openPath(Paths.get("mods")))
+                        _ -> Compat.open(Paths.get("mods")))
                 .bounds(this.width / 2 - 160 - 22, this.height - 37, 20, 20)
                 .build());
+        Component label = Component.literal("§7Mod Menu " + ModMenu.version);
+        this.addRenderableWidget(new StringWidget(2, this.height - 10, this.font.width(label), 9, label, this.font));
     }
 
     public static void openConfig() {
@@ -49,14 +52,8 @@ public class ModMenuScreen extends Screen {
         if (customConfig != null) {
             customConfig.run();
         } else {
-            Blaze3D.openPath(Paths.get("config", modId + ".properties"));
+            Compat.open(Paths.get("config", modId + ".properties"));
         }
-    }
-
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics) {
-        super.extractRenderState(graphics);
-        graphics.text(this.font, "Mod Menu " + ModMenu.version, 2, this.height - 10, Integer.MAX_VALUE);
     }
 
     protected static class ModList extends ObjectSelectionList<ModList.ModEntry> {
@@ -91,7 +88,15 @@ public class ModMenuScreen extends Screen {
 
             @Override
             public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
-                graphics.text(Minecraft.getInstance().font, this.text, this.getX() + 3, this.getY() + 3, 0xffffffff);
+                graphics.text(Minecraft.getInstance().font, this.text, this.getX() + 3, this.getY() + 3, -1);
+            }
+
+            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+                extractContent(graphics, hovered);
+            }
+
+            public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+                graphics.drawString(Minecraft.getInstance().font, this.text, this.getX() + 3, this.getY() + 3, -1);
             }
         }
     }
