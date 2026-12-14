@@ -18,6 +18,6 @@ dependencies {
 }
 
 mcartifact {
-    version = "26.2-snapshot-1"
+    version = "26.4-snapshot-5"
     environment = "client"
 }

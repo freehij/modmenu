@@ -12,8 +12,8 @@ public class ModMenu {
     public static final String version = "a1.0.0";
     static final Map<String, Config> modIdToConfigMap = new HashMap<>();
     public static ModMenu.Config config;
-    static String autoSave = "auto-save(FOR_DEV_PURPOSES_ONLY)";
-    public static String disableButtonFix = "disable-button-fix(FOR_FABRIC_MOD_MENU)";
+    static final String autoSave = "auto-save(FOR_DEV_PURPOSES_ONLY)";
+    public static final String disableButtonFix = "disable-button-fix(FOR_FABRIC_MOD_MENU)";
     static final Map<String, Runnable> modIdToCustomConfigMap = new HashMap<>();
 
     public static void initConfig() {
